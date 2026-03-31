@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LEXUM — Юридическая фирма</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#08101a;--navy2:#0e1926;--navy3:#162030;
+      --gold:#b8905a;--gold2:#d4aa72;--gold3:rgba(184,144,90,.1);
+      --white:#f0ece4;--gray:#8090a0;--border:rgba(255,255,255,0.07);
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--navy);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden}
+    #bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:1000;transition:width .1s}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:70px;transition:background .4s}
+    nav.scrolled{background:rgba(8,16,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;letter-spacing:.15em;color:var(--white);text-decoration:none}
+    .logo span{color:var(--gold)}
+    .nav-links{display:flex;gap:2.5rem;list-style:none}
+    .nav-links a{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color .2s}
+    .nav-links a:hover{color:var(--white)}
+    .nav-btn{font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(184,144,90,.4);padding:.6rem 1.5rem;text-decoration:none;transition:background .2s,color .2s}
+    .nav-btn:hover{background:var(--gold);color:var(--navy)}
+
+    /* HERO */
+    .hero{min-height:100vh;display:flex;align-items:center;padding:80px 5% 6%;position:relative;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--navy) 0%,#0a1520 50%,#0c1824 100%)}
+    .hero-bg::after{content:'';position:absolute;right:0;top:0;bottom:0;width:50%;background:linear-gradient(to left,rgba(184,144,90,.04),transparent)}
+    .hero-lines-v{position:absolute;top:0;right:15%;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(184,144,90,.12),transparent)}
+    .hero-lines-v::before{content:'';position:absolute;top:0;left:-60px;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.03),transparent)}
+    .hero-content{position:relative;z-index:1;max-width:680px}
+    .hero-badge{display:inline-flex;align-items:center;gap:.75rem;font-size:.68rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;opacity:0;animation:up .7s .2s forwards}
+    .hero-badge::before{content:'';width:24px;height:1px;background:var(--gold)}
+    .hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5.5rem);font-weight:700;line-height:1.1;letter-spacing:-.01em;margin-bottom:1.75rem;opacity:0;animation:up .9s .4s forwards}
+    .hero-h1 em{font-style:italic;color:var(--gold)}
+    .hero-p{font-size:1rem;color:var(--gray);line-height:1.9;max-width:520px;font-weight:300;margin-bottom:3rem;opacity:0;animation:up .8s .6s forwards}
+    .hero-btns{display:flex;gap:1.25rem;flex-wrap:wrap;opacity:0;animation:up .8s .8s forwards}
+    .btn-solid{background:var(--gold);color:var(--navy);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:.9rem 2.2rem;text-decoration:none;transition:background .2s}
+    .btn-solid:hover{background:var(--gold2)}
+    .btn-outline{background:transparent;color:var(--white);border:1px solid var(--border);font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.9rem 2.2rem;text-decoration:none;transition:border-color .2s}
+    .btn-outline:hover{border-color:rgba(255,255,255,.2)}
+    .hero-trust{display:flex;gap:2.5rem;margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--border);opacity:0;animation:up .7s 1s forwards}
+    .trust-item{display:flex;align-items:center;gap:.75rem}
+    .trust-ico{font-size:1.1rem}
+    .trust-txt{font-size:.75rem;color:var(--gray);line-height:1.4}
+    .trust-txt strong{display:block;color:var(--white);font-size:.8rem;margin-bottom:.1rem}
+    @keyframes up{to{opacity:1;transform:translateY(0)}}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(35px);transition:opacity .85s,transform .85s}
+    .reveal.on{opacity:1;transform:translateY(0)}
+    .reveal-l{opacity:0;transform:translateX(-35px);transition:opacity .85s,transform .85s}
+    .reveal-l.on{opacity:1;transform:translateX(0)}
+
+    /* STATS */
+    .stats{padding:0 5%;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--navy2)}
+    .stat{padding:2.5rem 2rem;text-align:center;border-right:1px solid var(--border)}
+    .stat:last-child{border-right:none}
+    .stat-n{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:var(--gold);line-height:1}
+    .stat-l{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gray);margin-top:.5rem}
+
+    /* PRACTICE */
+    .practice{padding:100px 5%;background:var(--navy2)}
+    .sec-label{font-size:.68rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+    .sec-h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;line-height:1.2;margin-bottom:.75rem}
+    .sec-h2 em{font-style:italic;color:var(--gold)}
+    .sec-sub{font-size:.9rem;color:var(--gray);max-width:460px;margin-bottom:3.5rem;line-height:1.8}
+    .prac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px}
+    .prac-card{background:var(--navy3);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background .3s;cursor:default}
+    .prac-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+    .prac-card:hover{background:#1a2535}
+    .prac-card:hover::before{transform:scaleX(1)}
+    .prac-num{font-family:'Playfair Display',serif;font-size:.8rem;font-style:italic;color:rgba(184,144,90,.4);margin-bottom:1.5rem}
+    .prac-icon{font-size:1.8rem;margin-bottom:1.25rem}
+    .prac-card h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:.75rem}
+    .prac-card p{font-size:.85rem;color:var(--gray);line-height:1.8}
+    .prac-more{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-decoration:none;transition:gap .25s}
+    .prac-more:hover{gap:.9rem}
+    .prac-more::after{content:'→'}
+
+    /* TEAM */
+    .team{padding:100px 5%}
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3.5rem}
+    .team-card{border:1px solid var(--border);transition:border-color .3s,transform .3s;overflow:hidden}
+    .team-card:hover{border-color:rgba(184,144,90,.3);transform:translateY(-3px)}
+    .team-photo{height:280px;background:var(--navy3);display:flex;align-items:center;justify-content:center;font-size:4.5rem;position:relative}
+    .team-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,16,26,.85),transparent 50%)}
+    .team-overlay{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;z-index:1}
+    .team-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700}
+    .team-role{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:.25rem}
+    .team-exp{font-size:.75rem;color:var(--gray);margin-top:.4rem}
+
+    /* WHY */
+    .why{padding:100px 5%;background:var(--navy2)}
+    .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:3.5rem}
+    .why-item{padding:2.5rem 2rem;border:1px solid var(--border);margin:-1px 0 0 -1px;display:flex;gap:1.5rem;align-items:flex-start;transition:background .2s}
+    .why-item:hover{background:var(--navy3)}
+    .why-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-style:italic;color:rgba(184,144,90,.2);line-height:1;min-width:2.5rem}
+    .why-item h4{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.5rem}
+    .why-item p{font-size:.85rem;color:var(--gray);line-height:1.8}
+
+    /* CONTACT */
+    .contact-sec{padding:100px 5%;display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:start}
+    .contact-sec h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;line-height:1.2;margin-bottom:1rem}
+    .contact-sec h2 em{font-style:italic;color:var(--gold)}
+    .contact-sec>div>p{font-size:.88rem;color:var(--gray);margin-bottom:2.5rem;line-height:1.8}
+    .c-rows{display:flex;flex-direction:column;gap:1.25rem}
+    .c-row{display:flex;gap:1rem;align-items:flex-start}
+    .c-ico{width:36px;height:36px;min-width:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+    .c-lbl{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:.2rem}
+    .c-val{font-size:.9rem;font-weight:400}
+    .form{display:flex;flex-direction:column;gap:0}
+    .form input,.form select,.form textarea{background:transparent;border:none;border-bottom:1px solid var(--border);padding:1rem 0;color:var(--white);font-size:.9rem;font-family:'Inter',sans-serif;outline:none;width:100%;transition:border-color .3s}
+    .form input::placeholder,.form textarea::placeholder{color:rgba(255,255,255,.2)}
+    .form input:focus,.form select:focus,.form textarea:focus{border-color:var(--gold)}
+    .form select option{background:var(--navy3)}
+    .form textarea{resize:none;height:90px;margin-top:.5rem}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+    .form-submit{margin-top:2.5rem;background:var(--gold);border:none;color:var(--navy);font-family:'Inter',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:1rem 2.5rem;cursor:pointer;transition:background .2s;align-self:flex-start}
+    .form-submit:hover{background:var(--gold2)}
+    .form-note{font-size:.75rem;color:var(--gray);margin-top:1rem;line-height:1.6}
+
+    footer{border-top:1px solid var(--border);padding:2.5rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+    footer .logo{font-size:1.2rem}
+    footer p{font-size:.75rem;color:var(--gray)}
+    .f-links{display:flex;gap:2rem}
+    .f-links a{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color .2s}
+    .f-links a:hover{color:var(--white)}
+
+    @media(max-width:900px){
+      .nav-links{display:none}
+      .stats{grid-template-columns:1fr 1fr}
+      .stat{border-bottom:1px solid var(--border)}
+      .why-grid{grid-template-columns:1fr}
+      .contact-sec{grid-template-columns:1fr;gap:3rem}
+      .form-row{grid-template-columns:1fr}
+      .hero-trust{flex-direction:column;gap:1.5rem}
+    }
+  </style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav id="nav">
+  <a href="#" class="logo">LEX<span>UM</span></a>
+  <ul class="nav-links">
+    <li><a href="#practice">Практики</a></li>
+    <li><a href="#team">Команда</a></li>
+    <li><a href="#contact">Контакт</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Консультация</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines-v"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Юридическая фирма · Москва · с 2008 года</div>
+    <h1 class="hero-h1">Защита интересов,<br>которой <em>можно доверять</em></h1>
+    <p class="hero-p">LEXUM — юридическая фирма полного цикла. Корпоративное право, споры, M&A, налоги. Работаем с бизнесом любого масштаба — от стартапа до холдинга.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-solid">Бесплатная консультация</a>
+      <a href="#practice" class="btn-outline">Наши практики</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><div class="trust-ico">⚖️</div><div class="trust-txt"><strong>16 лет на рынке</strong>Работаем с 2008 года</div></div>
+      <div class="trust-item"><div class="trust-ico">🏆</div><div class="trust-txt"><strong>Top-10 Legal 500</strong>Рейтинг 2023</div></div>
+      <div class="trust-item"><div class="trust-ico">🤝</div><div class="trust-txt"><strong>94% выигранных дел</strong>За последние 5 лет</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n" data-count="16">0</div><div class="stat-l">Лет на рынке</div></div>
+  <div class="stat"><div class="stat-n" data-count="850">0</div><div class="stat-l">Выигранных дел</div></div>
+  <div class="stat"><div class="stat-n" data-count="300">0</div><div class="stat-l">Клиентов</div></div>
+  <div class="stat"><div class="stat-n" data-count="18">0</div><div class="stat-l">Юристов в штате</div></div>
+</div>
+
+<section class="practice" id="practice">
+  <div class="sec-label reveal">Направления</div>
+  <h2 class="sec-h2 reveal">Наши <em>практики</em></h2>
+  <p class="sec-sub reveal">Комплексное юридическое сопровождение бизнеса на всех стадиях.</p>
+  <div class="prac-grid">
+    <div class="prac-card reveal"><div class="prac-num">01</div><div class="prac-icon">🏢</div><h3>Корпоративное право</h3><p>Создание и реструктуризация компаний, сделки M&A, корпоративные споры, защита активов.</p><a href="#contact" class="prac-more">Подробнее</a></div>
+    <div class="prac-card reveal" style="transition-delay:.1s"><div class="prac-num">02</div><div class="prac-icon">⚖️</div><h3>Судебные споры</h3><p>Арбитражные и гражданские процессы. Представительство в судах всех инстанций, включая ВС РФ.</p><a href="#contact" class="prac-more">Подробнее</a></div>
+    <div class="prac-card reveal" style="transition-delay:.2s"><div class="prac-num">03</div><div class="prac-icon">💼</div><h3>Налоговое право</h3><p>Оптимизация налогообложения, сопровождение проверок, споры с ФНС, структурирование бизнеса.</p><a href="#contact" class="prac-more">Подробнее</a></div>
+    <div class="prac-card reveal" style="transition-delay:.1s"><div class="prac-num">04</div><div class="prac-icon">📑</div><h3>Договорная работа</h3><p>Разработка и экспертиза договоров, претензионная работа, защита при нарушении обязательств.</p><a href="#contact" class="prac-more">Подробнее</a></div>
+    <div class="prac-card reveal" style="transition-delay:.2s"><div class="prac-num">05</div><div class="prac-icon">🏗️</div><h3>Недвижимость</h3><p>Сопровождение сделок с недвижимостью, строительные споры, аренда, кадастровые вопросы.</p><a href="#contact" class="prac-more">Подробнее</a></div>
+    <div class="prac-card reveal" style="transition-delay:.3s"><div class="prac-num">06</div><div class="prac-icon">💻</div><h3>IT и интеллект. собственность</h3><p>Защита IP, договоры с разработчиками, GDPR и 152-ФЗ, лицензирование, споры об авторстве.</p><a href="#contact" class="prac-more">Подробнее</a></div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="sec-label reveal">Команда</div>
+  <h2 class="sec-h2 reveal">Партнёры <em>фирмы</em></h2>
+  <p class="sec-sub reveal">Каждый партнёр — специалист с практическим опытом от 10 лет.</p>
+  <div class="team-grid">
+    <div class="team-card reveal"><div class="team-photo">👨‍⚖️<div class="team-overlay"><div class="team-name">Андрей Волошин</div><div class="team-role">Управляющий партнёр · M&A</div><div class="team-exp">18 лет · Кандидат юрид. наук · МГЮА</div></div></div></div>
+    <div class="team-card reveal" style="transition-delay:.15s"><div class="team-photo">👩‍⚖️<div class="team-overlay"><div class="team-name">Елена Дорохова</div><div class="team-role">Партнёр · Налоговое право</div><div class="team-exp">14 лет · Бывший советник ФНС · МГУ</div></div></div></div>
+    <div class="team-card reveal" style="transition-delay:.3s"><div class="team-photo">👨‍💼<div class="team-overlay"><div class="team-name">Игорь Белов</div><div class="team-role">Партнёр · Судебные споры</div><div class="team-exp">12 лет · 200+ выигранных дел · МГИМО</div></div></div></div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="sec-label reveal">Почему LEXUM</div>
+  <h2 class="sec-h2 reveal">Стандарты, <em>которые не меняются</em></h2>
+  <div class="why-grid">
+    <div class="why-item reveal"><div class="why-num">I</div><div><h4>Прозрачное ценообразование</h4><p>Стоимость фиксируется в договоре до начала работы. Никаких «неожиданных» счетов в процессе.</p></div></div>
+    <div class="why-item reveal" style="transition-delay:.1s"><div class="why-num">II</div><div><h4>Отвечаем за результат</h4><p>Если берёмся за дело — доводим до конца. Честно говорим, когда шансы невысоки, ещё на входе.</p></div></div>
+    <div class="why-item reveal" style="transition-delay:.1s"><div class="why-num">III</div><div><h4>Один юрист — одно дело</h4><p>Ваше дело ведёт конкретный специалист, а не передаётся стажёрам. Всегда знаете, с кем говорить.</p></div></div>
+    <div class="why-item reveal" style="transition-delay:.2s"><div class="why-num">IV</div><div><h4>Конфиденциальность</h4><p>Адвокатская тайна, NDA с каждым сотрудником, изолированные системы хранения данных.</p></div></div>
+  </div>
+</section>
+
+<section class="contact-sec" id="contact">
+  <div class="reveal-l">
+    <div class="sec-label">Консультация</div>
+    <h2>Обсудим<br>вашу <em>ситуацию</em></h2>
+    <p>Первичная консультация — бесплатно. Разберём вашу задачу, оценим риски и предложим стратегию.</p>
+    <div class="c-rows">
+      <div class="c-row"><div class="c-ico">📍</div><div><div class="c-lbl">Адрес</div><div class="c-val">Москва, Пресненская наб., 10 (Москва-Сити)</div></div></div>
+      <div class="c-row"><div class="c-ico">📞</div><div><div class="c-lbl">Телефон</div><div class="c-val">+7 (495) 000-00-00</div></div></div>
+      <div class="c-row"><div class="c-ico">✉️</div><div><div class="c-lbl">Email</div><div class="c-val">info@lexum.ru</div></div></div>
+      <div class="c-row"><div class="c-ico">🕐</div><div><div class="c-lbl">Часы работы</div><div class="c-val">Пн–Пт 9:00–20:00</div></div></div>
+    </div>
+  </div>
+  <form class="form reveal" onsubmit="return false">
+    <div class="form-row">
+      <input type="text" placeholder="Имя"/>
+      <input type="tel" placeholder="Телефон"/>
+    </div>
+    <input type="text" placeholder="Компания (необязательно)"/>
+    <select><option value="" disabled selected>Направление</option><option>Корпоративное право</option><option>Судебные споры</option><option>Налоговое право</option><option>Договорная работа</option><option>Недвижимость</option><option>IT и ИС</option><option>Другое</option></select>
+    <textarea placeholder="Кратко опишите вашу задачу"></textarea>
+    <button type="submit" class="form-submit">Записаться на консультацию →</button>
+    <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Вся информация строго конфиденциальна.</p>
+  </form>
+</section>
+
+<footer>
+  <a href="#" class="logo">LEX<span>UM</span></a>
+  <p>© 2024 LEXUM · Юридическая фирма · Москва</p>
+  <div class="f-links"><a href="#">Telegram</a><a href="#">LinkedIn</a><a href="#">Политика конф.</a></div>
+</footer>
+
+<script>
+  window.addEventListener('scroll',()=>{
+    document.getElementById('bar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';
+    document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+  });
+  const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.12});
+  document.querySelectorAll('.reveal,.reveal-l').forEach(el=>obs.observe(el));
+  const cobs=new IntersectionObserver(e=>e.forEach(x=>{
+    if(!x.isIntersecting)return;
+    const el=x.target,t=+el.dataset.count,d=1600,s=16,inc=t/(d/s);
+    let c=0;const tm=setInterval(()=>{c=Math.min(c+inc,t);el.textContent=t>=100?Math.floor(c).toLocaleString('ru'):Math.floor(c);if(c>=t)clearInterval(tm)},s);
+    cobs.unobserve(el);
+  }),{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el=>cobs.observe(el));
+</script>
+</body>
+</html>
